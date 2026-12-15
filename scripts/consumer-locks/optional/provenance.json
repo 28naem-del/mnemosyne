@@ -1,18 +1,13 @@
 {
-  "kind": "Explicit reviewed-maintenance re-acquisition for the 3.0.0-rc.5 package version contract: npm install of the exact packed source on top of the previously reviewed optional template; npm kept every registry record (registry fingerprint unchanged) and rewrote only the local mnemosy-ai receipt; local docker acquisition, not a CI bootstrap",
+  "kind": "Explicit reviewed-maintenance fresh acquisition of the optional profile for the 3.0.0-rc.5 package version contract: npm install of the exact packed source into a new consumer without a lock; local docker acquisition, not a CI bootstrap",
   "profile": "optional",
   "sourceSHA": "0c5d40cc6844af741bead1fa2baa4c76ea3f93c2",
   "sourceTree": "6c6d2f31d870b59ae16a89cff911228f6317e9d4",
   "node": "v24.24.0",
   "npm": "11.21.3",
   "environment": "docker node:24.24.0 (node@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624) linux/arm64",
-  "acquiredAt": "2026-12-15T15:15:00Z",
+  "acquiredAt": "2026-12-15T16:19:00Z",
   "sourceManifestSHA256": "4e73630a0b2a0539a38df823859ed47df611fec77a92c9c6fcb9f2af41967da4",
-  "baseTemplate": {
-    "packageJsonSHA256": "dec266ddcb71334755e5d17e5a4027c49e3fa9e82c25e70dc73ec235bae32d30",
-    "packageLockSHA256": "2b4bed59c90ebec3d21c9fea38a15428af2de53fff124f677d5526c3e867820e",
-    "registrySHA256": "3cc536e625acfe74662cc85f6d79be214a3fb1380e9af79217eb2bd5c1b3e78f"
-  },
   "tarball": {
     "filename": "mnemosy-ai-3.0.0-rc.5.tgz",
     "name": "mnemosy-ai",
@@ -21,7 +16,7 @@
     "integrity": "sha512-QA0JnjMlZsytp4cUaP+QL8qO3SG9iywnH645sn345SZu6wTDuVxrc6WnqVlEUrPdVu3rsSpGKXUihoCYFdjQFQ==",
     "shasum": "ae58508ebdd9e095eb0ed5928d32f6199852fbdd"
   },
-  "installCommand": "npm install --ignore-scripts --omit=dev --no-audit --no-fund ../tgz/mnemosy-ai-3.0.0-rc.5.tgz",
+  "installCommand": "npm install --ignore-scripts --omit=dev --no-audit --no-fund",
   "optionalMutation": {
     "transformers": "3.8.1",
     "sharpOverride": "0.35.5",
