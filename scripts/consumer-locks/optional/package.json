@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "mnemosy-ai": "file:../tgz/mnemosy-ai-3.0.0-rc.4.tgz",
-    "@huggingface/transformers": "3.8.1"
+    "@huggingface/transformers": "3.8.1",
+    "mnemosy-ai": "file:../tgz/mnemosy-ai-3.0.0-rc.5.tgz"
   },
   "overrides": {
     "@huggingface/transformers@3.8.1": {
