@@ -36,7 +36,7 @@ function fixture(t) {
 for (const profile of ['core', 'optional']) {
   test(profile + ' authoritative template validates hashes and full optional/platform edge closure', () => {
     const { descriptor, lock } = loadTemplate(profile);
-    assert.equal(Object.keys(lock.packages).length, profile === 'core' ? 33 : 103);
+    assert.equal(Object.keys(lock.packages).length, profile === 'core' ? 33 : 85);
     assert.equal(validateClosure(lock), descriptor.profiles[profile].closureEdges);
     assert.equal(registryHash(lock), descriptor.profiles[profile].registrySHA256);
     assert.equal(lock.packages['node_modules/hnswlib-node'].version, '3.0.0');
@@ -88,6 +88,29 @@ test('rejects pack identity or integrity drift', t => {
   assert.throws(() => bindConsumer(f.options), /identity/);
   pack[0].name = f.manifest.name; pack[0].integrity = 'sha512-invalid'; save(f.options.pack, pack);
   assert.throws(() => bindConsumer(f.options), /npm pack hashes/);
+});
+
+test('optional template has no tar and no nested onnxruntime-node (transformers ORT overridden to 1.31.1)', () => {
+  const { manifest, lock } = loadTemplate('optional');
+  assert.deepEqual(manifest.overrides, { '@huggingface/transformers@3.8.1': { sharp: '0.35.5', 'onnxruntime-node': '1.31.1' } });
+  assert.deepEqual(Object.keys(lock.packages).filter(path => /(^|\/)node_modules\/tar$/.test(path)), []);
+  assert.deepEqual(Object.keys(lock.packages).filter(path => /(^|\/)node_modules\/onnxruntime-node$/.test(path)), ['node_modules/onnxruntime-node']);
+  assert.equal(lock.packages['node_modules/onnxruntime-node'].version, '1.31.1');
+  assert.equal(lock.packages['node_modules/onnxruntime-node'].dependencies?.tar, undefined);
+});
+test('optional template that reintroduces tar or a nested onnxruntime-node is rejected even when rehashed', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'locked-consumer-tar-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  for (const [label, mutate] of [
+    ['tar', lock => { lock.packages['node_modules/tar'] = { ...lock.packages['node_modules/zod'], version: '7.5.22' }; }],
+    ['nested', lock => { lock.packages['node_modules/@huggingface/transformers/node_modules/onnxruntime-node'] = { ...lock.packages['node_modules/onnxruntime-node'], version: '1.21.0' }; }],
+  ]) {
+    const copy = join(directory, label); cpSync(templates, copy, { recursive: true });
+    const path = join(copy, 'optional/package-lock.json'), lock = json(path); mutate(lock); save(path, lock);
+    const descriptorPath = join(copy, 'templates.json'), descriptor = json(descriptorPath);
+    descriptor.profiles.optional.files['package-lock.json'] = hash(readFileSync(path)); descriptor.profiles.optional.registrySHA256 = registryHash(lock); save(descriptorPath, descriptor);
+    assert.throws(() => loadTemplate('optional', copy), /reintroduces tar or a nested onnxruntime-node/);
+  }
 });
 
 test('missing required transitive dependency is a real closure failure', () => {

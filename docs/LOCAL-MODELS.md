@@ -2,7 +2,7 @@
 
 Mnemosyne can embed memories and rerank results on the host CPU. Model inference sends no memory text to a remote service. The optional runtime and model weights are separate dependencies; normal installation and `createLocalMemory` do not download them or start a model.
 
-The tested optional runtime requires a patched transitive dependency. Merge this exact dependency and override into **your application's root `package.json`**, preserving other dependencies and overrides. Replace an existing `^3.8.1` range with the exact `3.8.1` value shown; npm rejects a version-scoped override when the direct dependency specification differs.
+The tested optional runtime requires patched transitive dependencies. Merge this exact dependency and these overrides into **your application's root `package.json`**, preserving other dependencies and overrides. Replace an existing `^3.8.1` range with the exact `3.8.1` value shown; npm rejects a version-scoped override when the direct dependency specification differs.
 
 ```json
 {
@@ -11,7 +11,8 @@ The tested optional runtime requires a patched transitive dependency. Merge this
   },
   "overrides": {
     "@huggingface/transformers@3.8.1": {
-      "sharp": "0.35.4"
+      "sharp": "0.35.5",
+      "onnxruntime-node": "1.31.1"
     }
   }
 }
@@ -24,7 +25,9 @@ npm install
 npm audit --omit=dev
 ```
 
-The runtime's original dependency range selects an older `sharp` release affected by [GHSA-rgj7-g3m4-5g8c](https://github.com/advisories/GHSA-rgj7-g3m4-5g8c). These providers accept text and never decode images, but the optional install still needs the patched dependency. A library's own npm overrides do not propagate to consumers; the override must live in the application. The provider checks the `sharp` copy actually resolved by the inference runtime before loading it and rejects vulnerable or unrecognized versions. This checks a known advisory threshold, not all possible vulnerabilities. Manage globally supplied native libraries separately if you replace the package's prebuilt binaries.
+The runtime's original dependency range selects an older `sharp` release affected by [GHSA-rgj7-g3m4-5g8c](https://github.com/advisories/GHSA-rgj7-g3m4-5g8c); `sharp` releases before 0.35.5 are also affected by [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w). The runtime also pins `onnxruntime-node@1.21.0`, whose install script depends on `tar` 7, which has high-severity advisories that are fixed only in `tar` 8. The `onnxruntime-node` override replaces that copy with 1.31.1, which is inside the `onnxruntime-node` range that `mnemosy-ai` itself requires (`^1.29.0`), so npm can install one shared copy; 1.31.1 does not depend on `tar`, so the optional install contains no `tar` at all. These providers accept text and never decode images, but the optional install still needs the patched dependencies. A library's own npm overrides do not propagate to consumers; the override must live in the application. The provider checks the `sharp` copy actually resolved by the inference runtime before loading it and rejects vulnerable or unrecognized versions. This checks a known advisory threshold, not all possible vulnerabilities. Manage globally supplied native libraries separately if you replace the package's prebuilt binaries.
+
+Moving `onnxruntime-node` from 1.21.0 to 1.31.1 can change the vectors of this optional path slightly on any platform (observed on Linux and macOS), while the embedding identity stays the same. `indexEmbeddings` embeds only records that are new or whose text changed, so vectors stored before the override are not replaced automatically. If you embedded memories through this optional path before adding the override, re-index them so that all stored vectors come from the same runtime.
 
 ```ts
 import { createLocalMemory } from 'mnemosy-ai/local';
@@ -83,7 +86,8 @@ Model weights are never part of the npm package. Each model is downloaded once, 
 | Component | Pinned artifact | License | Upstream |
 |---|---|---|---|
 | Runtime (optional peer) | `@huggingface/transformers@3.8.1` | Apache-2.0 | [runtime documentation](https://huggingface.co/docs/transformers.js/v3.8.1/index) |
-| Patched runtime dependency | `sharp@0.35.4` via the application's scoped override | Apache-2.0 | <https://github.com/lovell/sharp> |
+| Patched runtime dependency | `sharp@0.35.5` via the application's scoped override | Apache-2.0 | <https://github.com/lovell/sharp> |
+| Patched runtime dependency | `onnxruntime-node@1.31.1` via the application's scoped override | MIT | <https://github.com/microsoft/onnxruntime> |
 | Embedding model | `Xenova/all-MiniLM-L6-v2@751bff37182d3f1213fa05d7196b954e230abad9`, from `sentence-transformers/all-MiniLM-L6-v2` | Apache-2.0 | [model card](https://huggingface.co/Xenova/all-MiniLM-L6-v2) |
 | Reranker | `Xenova/ms-marco-MiniLM-L-6-v2@a09144355adeed5f58c8ed011d209bf8ee5a1fec` | Apache-2.0 | [model card](https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2) |
 

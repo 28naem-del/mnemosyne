@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { basename, dirname, join } from 'node:path';
 
 const guidance = 'Local CPU models require stable sharp >=0.35.4 as resolved by @huggingface/transformers. '
-  + 'In the consumer root package.json, pin the direct dependency to "@huggingface/transformers":"3.8.1" and add {"overrides":{"@huggingface/transformers@3.8.1":{"sharp":"0.35.4"}}}, '
+  + 'In the consumer root package.json, pin the direct dependency to "@huggingface/transformers":"3.8.1" and add {"overrides":{"@huggingface/transformers@3.8.1":{"sharp":"0.35.5","onnxruntime-node":"1.31.1"}}}, '
   + 'then reinstall dependencies explicitly. See docs/LOCAL-MODELS.md.';
 
 function readManifest(path: string): Record<string, unknown> | undefined {
