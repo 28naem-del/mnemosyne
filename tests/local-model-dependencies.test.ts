@@ -118,7 +118,7 @@ describe('local model transitive dependency guard', () => {
       try { assertLocalModelDependencies(scope.entry); } catch (error) { message = (error as Error).message; }
       expect(message).toContain('consumer root package.json');
       expect(message).toContain('"@huggingface/transformers":"3.8.1"');
-      expect(message).toContain('"@huggingface/transformers@3.8.1":{"sharp":"0.35.4"}');
+      expect(message).toContain('"@huggingface/transformers@3.8.1":{"sharp":"0.35.5","onnxruntime-node":"1.31.1"}');
       expect(message).toContain('docs/LOCAL-MODELS.md');
       expect(message).not.toContain(scope.root); expect(message).not.toContain('private metadata');
       expect(existsSync(scope.marker)).toBe(false);

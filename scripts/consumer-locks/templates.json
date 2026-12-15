@@ -56,13 +56,22 @@
     },
     "optional": {
       "files": {
-        "package.json": "58c57d0f984954b1945de0705d6e33a792815e348e93b5147e291e3faea04704",
-        "package-lock.json": "3f9ff4da132bacf5310afdf6da0fd63e709c4b26cb0aa06201b0171e2af0b40c",
-        "provenance.json": "5e3cd75eb77680fd334674a0c70add679e787daa96be8c9e4334e6f3c85027c4"
+        "package.json": "dec266ddcb71334755e5d17e5a4027c49e3fa9e82c25e70dc73ec235bae32d30",
+        "package-lock.json": "2b4bed59c90ebec3d21c9fea38a15428af2de53fff124f677d5526c3e867820e",
+        "provenance.json": "ceb8aec71ed2eb2592e191197bcfb248919bb4cea4c125667093a8665afd666b"
       },
-      "registrySHA256": "0187a7fb3e1a00e1400a7a0b5c0f52b9b4682724ba7c14498e9eadca72ee6c6b",
-      "packageRecords": 103,
-      "closureEdges": 126
+      "registrySHA256": "3cc536e625acfe74662cc85f6d79be214a3fb1380e9af79217eb2bd5c1b3e78f",
+      "packageRecords": 85,
+      "closureEdges": 103,
+      "acquisition": {
+        "note": "Optional profile regenerated in a second, separately reviewed acquisition; top-level origin (PR107 run/artifact) now describes the core profile and the superseded optional lock only",
+        "kind": "local docker npm install (not CI)",
+        "sourceSHA": "9dae42d0760d41091f405380b3ac5229711d196f",
+        "sourceTree": "fd646c8b087ff82add8d450869d30766c9246e0c",
+        "node": "v24.24.0",
+        "npm": "11.21.3",
+        "provenanceSHA256": "ceb8aec71ed2eb2592e191197bcfb248919bb4cea4c125667093a8665afd666b"
+      }
     }
   }
 }

@@ -91,7 +91,13 @@ export function loadTemplate(profile, templateDir = defaults) {
     if (lock.packages['node_modules/@huggingface/transformers']) fail('Core unexpectedly includes transformers');
   } else {
     if (manifest.dependencies['@huggingface/transformers'] !== '3.8.1' || lock.packages['node_modules/@huggingface/transformers']?.version !== '3.8.1' || lock.packages['node_modules/sharp']?.version !== '0.35.5') fail('Optional graph differs');
-    same(manifest.overrides, { '@huggingface/transformers@3.8.1': { sharp: '0.35.5' } }, 'Optional override differs');
+    same(manifest.overrides, { '@huggingface/transformers@3.8.1': { sharp: '0.35.5', 'onnxruntime-node': '1.31.1' } }, 'Optional override differs');
+    // transformers 3.8.1 pins onnxruntime-node 1.21.0, whose install script depends on tar ^7.0.1 (high advisories).
+    // The override moves it to the tar-free 1.31.1 shared with mnemosy-ai; fail closed if tar or a nested copy returns.
+    if (lock.packages['node_modules/onnxruntime-node']?.version !== '1.31.1') fail('Optional graph differs');
+    for (const path of Object.keys(lock.packages)) {
+      if (/(^|\/)node_modules\/tar$/.test(path) || (path !== 'node_modules/onnxruntime-node' && /(^|\/)node_modules\/onnxruntime-node$/.test(path))) fail('Optional graph reintroduces tar or a nested onnxruntime-node: ' + path);
+    }
   }
   return { descriptor, manifest, lock };
 }
