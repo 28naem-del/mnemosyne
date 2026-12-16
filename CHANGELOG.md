@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [3.0.0-rc.5] - 2026-12-15
+## [3.0.0-rc.5] - 2026-12-16
 
 The fifth 3.0.0 release candidate, published on the `next` channel (`npm install mnemosy-ai@next`, or pin `mnemosy-ai@3.0.0-rc.5`); npm `latest` stays 2.0.0. It carries the changes below on top of rc.4. The main one is a security fix for the optional local-model add-on: the packaged [docs/LOCAL-MODELS.md](docs/LOCAL-MODELS.md) and both of the provider's setup errors now give the dependency override that keeps `tar` out of the install and the clean reinstall it needs, and the provider rejects `sharp` releases before 0.35.5. If your application uses `mnemosy-ai/providers/local`, you have to change your own `package.json` and reinstall (first item under Security); other users need no action for this fix. The benchmark numbers in the rc.2 section were measured on the rc.2 tree.
 
