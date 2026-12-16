@@ -204,3 +204,13 @@ test('actual bash syntax validation covers both consumer workflows and Docker sm
     const result = spawnSync('bash', ['-n'], { input: shell(step(source, name)), encoding: 'utf8' }); assert.equal(result.status, 0, result.stderr);
   }
 });
+test('README describes provenance.json as the acquisition record, not as npm output', () => {
+  const readme = readFileSync(join(templates, 'README.md'), 'utf8');
+  assert.doesNotMatch(readme, /provenance\.json files are (?:unchanged )?npm outputs/);
+  assert.match(readme, /core\/provenance\.json is not npm output: it is the acquisition record written by whoever performed that acquisition/);
+  assert.match(readme, /prepare-consumer\.mjs only reads it and checks its hash/);
+  // Matches the code: provenance.json is read and hash-checked, never generated here.
+  const source = readFileSync(join(root, 'scripts/prepare-consumer.mjs'), 'utf8');
+  assert.match(source, /for \(const filename of \['package\.json', 'package-lock\.json', 'provenance\.json'\]\)/);
+  assert.doesNotMatch(source, /writeFileSync\([^)]*provenance/);
+});
