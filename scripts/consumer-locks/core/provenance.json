@@ -1,35 +1,38 @@
 {
-  "kind": "TEMPORARY PR bootstrap; generated locks, not reproducibility closure",
+  "kind": "Explicit reviewed-maintenance fresh acquisition of the core profile for the 3.0.0-rc.5 package version contract: npm install of the exact packed source into a new consumer without a lock; local docker acquisition, not a CI bootstrap",
   "profile": "core",
-  "sourceSHA": "77f06c377b62f6cb13cc5d54cf973623b4ca7ca3",
-  "node": "v24.22.1",
-  "npm": "11.19.1",
-  "sourceManifestSHA256": "39bb31c56c5c295188b37330c3782c02be7ac395c52adb2b894e15df5ddac85d",
+  "sourceSHA": "0c5d40cc6844af741bead1fa2baa4c76ea3f93c2",
+  "sourceTree": "6c6d2f31d870b59ae16a89cff911228f6317e9d4",
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "environment": "docker node:24.24.0 (node@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624) linux/arm64",
+  "acquiredAt": "2026-12-15T16:19:00Z",
+  "sourceManifestSHA256": "4e73630a0b2a0539a38df823859ed47df611fec77a92c9c6fcb9f2af41967da4",
   "tarball": {
-    "filename": "mnemosy-ai-3.0.0-rc.4.tgz",
+    "filename": "mnemosy-ai-3.0.0-rc.5.tgz",
     "name": "mnemosy-ai",
-    "version": "3.0.0-rc.4",
-    "sha256": "3c3565c8780e95caa08ccfbb8ce402ad50170d0e91d4fd854e29dcc00db8790b",
-    "integrity": "sha512-6VkY8j/wxZj5fiYO/oq8glJFu0HnXqpdgzR84RbcGVkyDnk68CZqHYSFGeXqohdUYpwEVYE75Vlq9OcLdSA2Hw==",
-    "shasum": "9d6967215c74156b1fad3ecfe887d2f238ecd6b7"
+    "version": "3.0.0-rc.5",
+    "sha256": "c22fce9840a0a55ea88e30e661ddf90d9bb21891f69c830cc52b828d52f48e37",
+    "integrity": "sha512-QA0JnjMlZsytp4cUaP+QL8qO3SG9iywnH645sn345SZu6wTDuVxrc6WnqVlEUrPdVu3rsSpGKXUihoCYFdjQFQ==",
+    "shasum": "ae58508ebdd9e095eb0ed5928d32f6199852fbdd"
   },
-  "installCommand": "npm install --prefix \"$MNEMOSYNE_SMOKE_DIR\" --ignore-scripts --omit=dev --no-audit --no-fund \"$PWD/$PACK_NAME\"",
+  "installCommand": "npm install --ignore-scripts --omit=dev --no-audit --no-fund",
   "optionalMutation": null,
   "files": [
     {
       "path": "package.json",
-      "bytes": 105,
-      "sha256": "95b614cea1759a654069a4506b88c433297144138f51db7f49f50c1cfc38f6f8"
+      "bytes": 86,
+      "sha256": "e4977619f27ecf5bb91e3a21faa4a4dee95531770e0cc46198f1d49d632abbfc"
     },
     {
       "path": "package-lock.json",
-      "bytes": 14869,
-      "sha256": "9c975b5ea0950d69ffeea051dc771127287b359de596c82d9308053bd7645b6c"
+      "bytes": 15212,
+      "sha256": "39fc1aa3dda227181666a78e327185031c52ae65cecea088443a448bb9b6bbc3"
     },
     {
       "path": "pack.json",
-      "bytes": 70336,
-      "sha256": "18988adaf99c4c650a873b780a9cf382d0118e97ad61cb67f11fa20d23acc346"
+      "bytes": 70784,
+      "sha256": "79d61de93e27b90ff739fabd3c10c3ed4acd2f45117b39f91d00e6dbd9a006cb"
     }
   ]
 }

@@ -41,36 +41,45 @@
         "optional": true
       }
     },
-    "version": "3.0.0-rc.4"
+    "version": "3.0.0-rc.5"
   },
   "profiles": {
     "core": {
       "files": {
-        "package.json": "95b614cea1759a654069a4506b88c433297144138f51db7f49f50c1cfc38f6f8",
-        "package-lock.json": "9c975b5ea0950d69ffeea051dc771127287b359de596c82d9308053bd7645b6c",
-        "provenance.json": "222fc100cfe2d2598100c0353de7366d272e154abccc9a3663df34f0c94e4d87"
+        "package.json": "e4977619f27ecf5bb91e3a21faa4a4dee95531770e0cc46198f1d49d632abbfc",
+        "package-lock.json": "39fc1aa3dda227181666a78e327185031c52ae65cecea088443a448bb9b6bbc3",
+        "provenance.json": "2298183d0c57afa7fb7ae4b23187bcb677caeabf506925a617d09d2cb077088a"
       },
-      "registrySHA256": "c4eb1bf24e8736a07944bb13cb0a257c02320ea7881b90e9149b40615146e61c",
-      "packageRecords": 33,
-      "closureEdges": 36
+      "registrySHA256": "57ae5095e2ecfb4247634031bb393631e9c46d5fbe5fdb1956da7cd88ad48150",
+      "packageRecords": 34,
+      "closureEdges": 37,
+      "acquisition": {
+        "note": "Core profile freshly acquired for the 3.0.0-rc.5 version contract without a base lock; it replaces the PR107 bootstrap lock, so the top-level origin is history only",
+        "kind": "local docker npm install (not CI)",
+        "sourceSHA": "0c5d40cc6844af741bead1fa2baa4c76ea3f93c2",
+        "sourceTree": "6c6d2f31d870b59ae16a89cff911228f6317e9d4",
+        "node": "v24.24.0",
+        "npm": "11.21.3",
+        "provenanceSHA256": "2298183d0c57afa7fb7ae4b23187bcb677caeabf506925a617d09d2cb077088a"
+      }
     },
     "optional": {
       "files": {
-        "package.json": "dec266ddcb71334755e5d17e5a4027c49e3fa9e82c25e70dc73ec235bae32d30",
-        "package-lock.json": "2b4bed59c90ebec3d21c9fea38a15428af2de53fff124f677d5526c3e867820e",
-        "provenance.json": "ceb8aec71ed2eb2592e191197bcfb248919bb4cea4c125667093a8665afd666b"
+        "package.json": "383f7beeee45a13b1618005b799d906aed25ad29f78c2ae5edd6accedf0cab66",
+        "package-lock.json": "3440ead23d7d6590672b2597d7cf3b51abe47ac024fd2e0ca431f601006f02f3",
+        "provenance.json": "4692342047bf5c90fd0f8ba55ae9cca8e3e33753b4071023e01205c3b2fbe786"
       },
       "registrySHA256": "3cc536e625acfe74662cc85f6d79be214a3fb1380e9af79217eb2bd5c1b3e78f",
       "packageRecords": 85,
       "closureEdges": 103,
       "acquisition": {
-        "note": "Optional profile regenerated in a second, separately reviewed acquisition; top-level origin (PR107 run/artifact) now describes the core profile and the superseded optional lock only",
+        "note": "Optional profile freshly acquired for the 3.0.0-rc.5 version contract without a base lock; its registry records equal the reviewed 2026-12-15 tar-free lock (source 9dae42d0760d41091f405380b3ac5229711d196f)",
         "kind": "local docker npm install (not CI)",
-        "sourceSHA": "9dae42d0760d41091f405380b3ac5229711d196f",
-        "sourceTree": "fd646c8b087ff82add8d450869d30766c9246e0c",
+        "sourceSHA": "0c5d40cc6844af741bead1fa2baa4c76ea3f93c2",
+        "sourceTree": "6c6d2f31d870b59ae16a89cff911228f6317e9d4",
         "node": "v24.24.0",
         "npm": "11.21.3",
-        "provenanceSHA256": "ceb8aec71ed2eb2592e191197bcfb248919bb4cea4c125667093a8665afd666b"
+        "provenanceSHA256": "4692342047bf5c90fd0f8ba55ae9cca8e3e33753b4071023e01205c3b2fbe786"
       }
     }
   }

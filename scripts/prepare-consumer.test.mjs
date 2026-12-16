@@ -36,7 +36,7 @@ function fixture(t) {
 for (const profile of ['core', 'optional']) {
   test(profile + ' authoritative template validates hashes and full optional/platform edge closure', () => {
     const { descriptor, lock } = loadTemplate(profile);
-    assert.equal(Object.keys(lock.packages).length, profile === 'core' ? 33 : 85);
+    assert.equal(Object.keys(lock.packages).length, profile === 'core' ? 34 : 85);
     assert.equal(validateClosure(lock), descriptor.profiles[profile].closureEdges);
     assert.equal(registryHash(lock), descriptor.profiles[profile].registrySHA256);
     assert.equal(lock.packages['node_modules/hnswlib-node'].version, '3.0.0');

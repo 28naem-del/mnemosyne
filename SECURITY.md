@@ -1,6 +1,6 @@
 # Security policy
 
-Mnemosyne 2.0.0 is the stable release of the version 2 line (npm `latest`); 3.0.0-rc.4 is the newest pre-release (npm `next`) and a breaking release. Review the [version 2](docs/MIGRATION-v2.md) and [version 3](docs/MIGRATION-v3.md) migration notes before upgrading existing applications. Report security issues affecting this release or an earlier version with the exact affected version; fixes are evaluated against the current development line. There is no published long-term-support guarantee or security certification. The [threat model](THREAT-MODEL.md) states what the poisoning suite measured and what it does not cover.
+Mnemosyne 2.0.0 is the stable release of the version 2 line (npm `latest`); 3.0.0-rc.5 is the newest pre-release (npm `next`) and a breaking release. Review the [version 2](docs/MIGRATION-v2.md) and [version 3](docs/MIGRATION-v3.md) migration notes before upgrading existing applications. Report security issues affecting this release or an earlier version with the exact affected version; fixes are evaluated against the current development line. There is no published long-term-support guarantee or security certification. The [threat model](THREAT-MODEL.md) states what the poisoning suite measured and what it does not cover.
 
 ## Report a vulnerability privately
 
