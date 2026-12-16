@@ -1,5 +1,5 @@
 import { LOCAL_EMBEDDING_SPEC, LOCAL_MODEL_RUNTIME, LOCAL_RERANKER_SPEC } from './local-model-spec.js';
-import { assertLocalModelDependencies } from './local-model-dependencies.js';
+import { assertLocalModelDependencies, LOCAL_MODEL_SETUP } from './local-model-dependencies.js';
 
 type Tensor = { dims: number[]; data: ArrayLike<number | bigint> };
 type Tokenizer = { (text: string, options: Record<string, unknown>): unknown; encode(text: string, options?: { text_pair?: string }): number[] };
@@ -34,11 +34,11 @@ async function main() {
   const packageName: string = '@huggingface/transformers';
   let runtimeEntry: string;
   try { runtimeEntry = import.meta.resolve(packageName); }
-  catch { throw new Error(`Install optional @huggingface/transformers@${LOCAL_MODEL_RUNTIME} to use local CPU models`); }
+  catch { throw new Error(`Install optional @huggingface/transformers@${LOCAL_MODEL_RUNTIME} to use local CPU models. ${LOCAL_MODEL_SETUP}`); }
   assertLocalModelDependencies(runtimeEntry);
   let runtime: Transformers;
   try { runtime = await import(runtimeEntry) as Transformers; }
-  catch { throw new Error(`Install optional @huggingface/transformers@${LOCAL_MODEL_RUNTIME} to use local CPU models`); }
+  catch { throw new Error(`Install optional @huggingface/transformers@${LOCAL_MODEL_RUNTIME} to use local CPU models. ${LOCAL_MODEL_SETUP}`); }
   if (runtime.env.version !== LOCAL_MODEL_RUNTIME) throw new Error(`Local presets require @huggingface/transformers@${LOCAL_MODEL_RUNTIME}; found ${runtime.env.version}`);
   // Separate processes isolate native runtime globals as well as JavaScript settings.
   runtime.env.allowRemoteModels = config.allowDownload;

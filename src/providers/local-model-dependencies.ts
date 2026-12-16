@@ -2,9 +2,15 @@ import { closeSync, openSync, readSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, dirname, join } from 'node:path';
 
-const guidance = 'Local CPU models require stable sharp >=0.35.4 as resolved by @huggingface/transformers. '
-  + 'In the consumer root package.json, pin the direct dependency to "@huggingface/transformers":"3.8.1" and add {"overrides":{"@huggingface/transformers@3.8.1":{"sharp":"0.35.5","onnxruntime-node":"1.31.1"}}}, '
-  + 'then reinstall dependencies explicitly. See docs/LOCAL-MODELS.md.';
+/** Safe setup for the optional runtime, followable literally from an error
+ * message. Path-free: it names the guide inside the installed package. */
+export const LOCAL_MODEL_SETUP = 'In the consumer root package.json, pin the direct dependency to the exact version "@huggingface/transformers":"3.8.1" '
+  + '(not ^3.8.1; with a range, npm rejects the override with EOVERRIDE) and add {"overrides":{"@huggingface/transformers@3.8.1":{"sharp":"0.35.5","onnxruntime-node":"1.31.1"}}}. '
+  + 'If @huggingface/transformers was installed before these overrides, delete node_modules and package-lock.json first. '
+  + 'Then run npm install and check the result with npm audit --omit=dev. '
+  + 'Full steps: docs/LOCAL-MODELS.md in the installed mnemosy-ai package.';
+
+const guidance = 'Local CPU models require stable sharp >=0.35.5 as resolved by @huggingface/transformers. ' + LOCAL_MODEL_SETUP;
 
 function readManifest(path: string): Record<string, unknown> | undefined {
   let descriptor: number;
@@ -59,7 +65,7 @@ export function assertLocalModelDependencies(runtimeEntry: string): void {
     if (!match) throw new Error();
     const [major, minor, patch] = match.slice(1, 4).map(Number);
     if (![major, minor, patch].every(Number.isSafeInteger)
-      || !(major > 0 || (major === 0 && (minor > 35 || (minor === 35 && patch >= 4))))) throw new Error();
+      || !(major > 0 || (major === 0 && (minor > 35 || (minor === 35 && patch >= 5))))) throw new Error();
   } catch {
     // Resolution/parser errors may contain installation paths or manifest text.
     throw new Error(guidance);

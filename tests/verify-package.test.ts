@@ -70,14 +70,20 @@ describe('shared installed artifact verifier', () => {
     write(join(sharp, 'dist/index.cjs'), 'throw new Error("Native code must not execute during metadata verification");');
   }
   it('checks installed optional dependencies without importing native inference code', () => {
-    optionalRuntime(scenario, '0.35.4');
+    optionalRuntime(scenario, '0.35.5');
     const result = verify(); expect(result.status, result.stderr).toBe(0);
     expect(JSON.parse(result.stdout).localModelDependencies).toBe('checked');
   });
   it('rejects a vulnerable nested runtime even when the consumer root has a patched copy', () => {
-    optionalRuntime(scenario, '0.35.4'); optionalRuntime(installed(''), '0.34.5');
+    optionalRuntime(scenario, '0.35.5'); optionalRuntime(installed(''), '0.34.5');
     const result = verify(); expect(result.status).toBe(1);
-    expect(result.stderr).toContain('sharp >=0.35.4');
+    expect(result.stderr).toContain('sharp >=0.35.5');
+  });
+  it('rejects an installed runtime still on the earlier sharp 0.35.4 override', () => {
+    optionalRuntime(installed(''), '0.35.4');
+    const result = verify(); expect(result.status).toBe(1);
+    expect(result.stderr).toContain('sharp >=0.35.5');
+    expect(result.stderr).toContain('delete node_modules and package-lock.json first');
   });
   it('rejects a declaration missing from the packed inventory', () => {
     const value = json(pack); value[0].files = value[0].files.filter((file: { path: string }) => file.path !== 'dist/future.d.ts'); write(pack, JSON.stringify(value));
